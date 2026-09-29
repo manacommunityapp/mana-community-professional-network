@@ -23,4 +23,21 @@ public interface ProfileRepository extends JpaRepository<Profile, UUID> {
     Page<Profile> searchBySkillAndTenantId(@Param("skill") String skill, @Param("tenantId") UUID tenantId, Pageable pageable);
 
     Page<Profile> findByTenantIdAndIsOpenToWorkTrue(UUID tenantId, Pageable pageable);
+
+    List<Profile> findByIsDiscoverableTrue();
+
+    List<Profile> findByIsDiscoverableTrueAndIsMentorTrue();
+
+    List<Profile> findByIsDiscoverableTrueAndIsFreelancerTrue();
+
+    List<Profile> findByIsDiscoverableTrueAndTeachesInAcademyTrue();
+
+    @Query("SELECT p FROM Profile p WHERE p.isDiscoverable = true AND (" +
+           "LOWER(p.fullName) LIKE LOWER(CONCAT('%', :query, '%')) OR " +
+           "LOWER(p.headline) LIKE LOWER(CONCAT('%', :query, '%')) OR " +
+           "LOWER(p.profession) LIKE LOWER(CONCAT('%', :query, '%')) OR " +
+           "LOWER(p.company) LIKE LOWER(CONCAT('%', :query, '%')) OR " +
+           "LOWER(p.canHelpWith) LIKE LOWER(CONCAT('%', :query, '%')) OR " +
+           "LOWER(p.servicesOffered) LIKE LOWER(CONCAT('%', :query, '%')))")
+    List<Profile> searchDiscoverableProfiles(@Param("query") String query);
 }
