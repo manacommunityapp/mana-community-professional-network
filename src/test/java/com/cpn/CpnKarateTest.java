@@ -8,7 +8,10 @@ import org.springframework.test.context.TestPropertySource;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @ActiveProfiles("test")
-@TestPropertySource(properties = "management.health.elasticsearch.enabled=false")
+@TestPropertySource(properties = {
+        "management.health.elasticsearch.enabled=false",
+        "management.health.redis.enabled=false"
+})
 class CpnKarateTest {
 
     @LocalServerPort
